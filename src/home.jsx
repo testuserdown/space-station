@@ -7,6 +7,10 @@ import { GalacticModal } from "./components/modal";
 import { formatPrice } from "./context/fetch.service";
 import Slider from "react-slick";
 
+const ENV = window.__ENV || {};
+const title = ENV.TITLE || "GALACTIC APES";
+const xLink = ENV.X || "https://x.com/new";
+
 function getTitleByBalance(balance) {
   const available = titles.filter((t) => balance >= t.minBalance);
   return available.length ? available[available.length - 1].name : "Cadet";
@@ -41,9 +45,8 @@ export function App() {
     { type: "error", message: "Unknown entity detected!" },
   ]);
 
-  const planetImage = planets.find(
-    (planet) => planet.name === userInfo.planet
-  )?.image || "";
+  const planetImage =
+    planets.find((planet) => planet.name === userInfo.planet)?.image || "";
 
   const filterProductsByCategory = (category) => {
     setSelectedCategory(category);
@@ -133,10 +136,13 @@ export function App() {
     <div className="w100 df fdc aic ui-wrapper no-scroll">
       <header className="w100 df aic jcsb main-header">
         <div className="header-button">
-          <h1>GALACTIC APES</h1>
+          <h1>{title}</h1>
         </div>
         <div className="df aic gap-20">
-          <div className="df aic gap-15 header-button">
+          <div
+            className="df aic gap-15 header-button"
+            onClick={() => window.open(xLink, "_blank")}
+          >
             FOLLOW US <RiTwitterXFill />
           </div>
           <div className="header-button">CLONE & CONNECT</div>
